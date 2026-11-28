@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics PYQ Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm exam-prep reference, precise like a printed board paper
+   IDEA: the CBSE question paper itself — sections A to E, marks, a source line under each question
+   PICTURE: a chapter × section grid; each cell counts the questions asked, darker = more, click to open
+   COLOUR and TYPE: white, ink, prussian blue for structure, carmine only for repeat counts; Literata + Inter
+   LAYOUT: title + grid first, sticky filter strip, then section → chapter → questions (or chapter → section) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e3e5ea,#252a33);--blue:light-dark(#0b4f8a,#6fa8e0);--red:light-dark(#c1121f,#ff6b74);--blue-soft:light-dark(#e8f0f8,#16253a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,48px)/1.05 Literata,Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 26px/1.15 Literata,Georgia,serif;margin:0}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:0}
+.lead{max-width:68ch;color:var(--mute);margin:0}.lead b{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 0}
+.stat b{display:block;font:600 34px/1 Literata,serif;color:var(--blue)}
+.stat span{font-size:13px;color:var(--mute)}
+.grid{border-top:2px solid var(--ink);padding-top:10px}
+.grid h3{font-size:15px;margin-bottom:8px}
+.gt{width:100%;border-collapse:collapse;font-size:13px}
+.gt th{font-weight:600;text-align:center;padding:4px 2px;color:var(--mute)}
+.gt th small{display:block;font-weight:400}
+.gt th.cn{text-align:left;color:var(--ink);font-weight:500;padding-right:8px}
+.gt td{padding:2px}
+.cell{width:100%;height:30px;border:0;border-radius:4px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}
+.cell.z{cursor:default;color:var(--mute);font-weight:400}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:16px Inter,sans-serif;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]{flex:1 1 200px}
+label.tg{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;font-size:14px;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,label.tg:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0;width:100%}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:13px;color:var(--mute);margin-left:auto}
+.g1{margin-top:44px}
+.g1>header{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.g1>header span{color:var(--mute);font-size:14px}
+.g2{margin-top:24px}
+.g2>header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:8px 12px;background:var(--blue-soft);border-radius:6px}
+.g2>header h3{color:var(--blue)}
+.g2>header span{font-size:13px;color:var(--mute)}
+.q{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.qn{font:600 14px Inter,sans-serif;color:var(--mute);padding-top:2px}
+.qt{white-space:pre-line;max-width:80ch}
+.tp{display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.src{grid-column:2/4;font-size:13px;color:var(--mute)}
+.badge{font:600 13px Inter,sans-serif;color:var(--red);white-space:nowrap;text-align:right}
+.badge.once{color:var(--mute);font-weight:500}
+.done{grid-column:2/4;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);width:max-content;min-height:32px;cursor:pointer}
+.q.isdone .qt{color:var(--mute)}
+.more{margin:16px 0;height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font:600 14px Inter,sans-serif;cursor:pointer}
+.scope{margin-top:48px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.scope p{max-width:82ch}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gt{font-size:11px}.gt th small{display:none}.cell{height:26px;font-size:11px}.q{grid-template-columns:2.8em minmax(0,1fr)}.badge{grid-column:2;text-align:left}.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>CBSE Class 12 Physics: every board question, section by section, 2016–2026</h1>
+    <p class="lead">Questions from <b id="np">all</b> board papers in your folder, sorted into <b>Sections A to E</b> and by chapter. Each question shows <b>how many papers it appeared in</b> and the exact papers. Pick a section, or click a cell in the grid.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="grid">
+    <h3>Questions per chapter and section (darker = more questions)</h3>
+    <table class="gt" id="gt"></table>
+    <p class="note">Sections follow today's paper pattern: A 1 mark, B 2 marks, C 3 marks, D 4-mark case study, E 5-mark long answer. Older papers are mapped by marks; the section printed in the original paper is shown under each question.</p>
+  </div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <div class="chips" id="secs" role="group" aria-label="Section filter"></div>
+  <input type="search" id="q" placeholder="Search, e.g. lens maker, cyclotron, rms" aria-label="Search questions">
+  <select id="chap" aria-label="Chapter"></select>
+  <select id="group" aria-label="Group by"><option value="sec">Group: section → chapter</option><option value="chap">Group: chapter → section</option></select>
+  <select id="sort" aria-label="Sort"><option value="rep">Most repeated first</option><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  <label class="tg"><input type="checkbox" id="onlyRep"> Repeated only</label>
+  <label class="tg"><input type="checkbox" id="hideDone"> Hide practised</label>
+  <span class="count" id="count"></span>
+</div></div>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="list"><p class="empty">Loading questions…</p></div>
+<div class="wrap scope">
+  <h3 style="margin-top:20px;color:var(--ink)">How this was put together</h3>
+  <p>Every paper in the folder was read: retyped text copies directly, scanned and digital papers by OCR (English text only). Questions were split by number, given a section by their marks, and grouped when the same question appears in more than one paper. "Repeated ×N" counts those papers; sets of one region often share questions, so the source line shows exactly which papers.</p>
+  <p>Mapping: 1-mark questions (MCQs, assertion–reason, very short) → A; 2 marks → B; 3 marks → C; 4-mark case studies (2023 Section E, 2024–26 Section D), the 2016–18 4-mark value-based question and the 2022 Term 2 case study → D; 5-mark long answers (2016–18 and 2024–26 Section E; 2019, 2020 and 2023 Section D) → E. 2021 had no board exam.</p>
+  <p>Limits: OCR can garble symbols, Greek letters and numbers, and figures are not reproduced, so check the original paper for those. Chapters for A–D were assigned by keywords and can be off for a mixed question. Left out: the three 2020 "with solutions" files (marking scheme only) and the 2020 Delhi Set 1 retyped copy, which is incomplete.</p>
+</div></main>
+
+<script>
+{
+const YEARS=[2016,2017,2018,2019,2020,2022,2023,2024,2025,2026];
+const SEC={A:'1 mark',B:'2 marks',C:'3 marks',D:'4 marks · case study',E:'5 marks · long answer'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let D=null,sec='all',chap='all',limit=120,done={};
+try{done=JSON.parse(localStorage.getItem('pyq-done2')||'{}')}catch(e){done={}}
+const CN=i=>i===null||i===undefined?'Unclassified':D.chapters[i];
+function setup(){
+  const Q=D.q,cnt={};
+  Q.forEach(q=>{const k=(q.c??-1)+'|'+q.s;cnt[k]=(cnt[k]||0)+1});
+  const max=Math.max(...Object.values(cnt));
+  const rows=D.chapters.map((n,i)=>i).concat([-1]).filter(i=>'ABCDE'.split('').some(s=>cnt[i+'|'+s]));
+  $('gt').innerHTML='<tr><th class="cn">Chapter</th>'+'ABCDE'.split('').map(s=>`<th>${s}<small>${SEC[s].split(' ·')[0]}</small></th>`).join('')+'</tr>'+
+   rows.map(i=>`<tr><th class="cn">${esc(i<0?'Unclassified':D.chapters[i])}</th>`+'ABCDE'.split('').map(s=>{const v=cnt[i+'|'+s]||0;const a=v?0.12+0.78*v/max:0;
+     return `<td><button class="cell${v?'':' z'}" data-c="${i}" data-s="${s}" style="background:${v?`color-mix(in srgb,var(--blue) ${Math.round(a*100)}%,transparent)`:'transparent'};${a>0.5?'color:#fff':''}" ${v?'':'disabled'} aria-label="${esc(i<0?'Unclassified':D.chapters[i])}, section ${s}: ${v} questions">${v||'·'}</button></td>`}).join('')+'</tr>').join('');
+  const rep=Q.filter(q=>q.r>1).length;
+  $('np').textContent=D.meta.papers;
+  $('stats').innerHTML=[[Q.length,'distinct questions'],[rep,'appeared in 2+ papers'],[D.meta.papers,'papers read'],[5,'sections A–E']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+  $('chap').innerHTML='<option value="all">All chapters</option>'+D.chapters.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('')+'<option value="-1">Unclassified</option>';
+  drawSecs();
+}
+function drawSecs(){
+  $('secs').innerHTML=[['all','All sections']].concat('ABCDE'.split('').map(s=>[s,`Section ${s} · ${SEC[s].split(' ·')[0]}`])).map(([k,l])=>`<button class="chip" data-sec="${k}" aria-pressed="${k===sec}">${esc(l)}</button>`).join('');
+}
+function card(q,showSec){
+  return `<article class="q${done[q.id]?' isdone':''}"><span class="qn">${q.s}${q.mk.length?' · '+q.mk.join('/')+'m':''}</span><div class="qt">${q.topic?`<span class="tp">${esc(q.topic)}</span>`:''}${esc(q.t)}</div><span class="badge${q.r>1?'':' once'}">${q.r>1?'Repeated ×'+q.r:'Asked once'}</span><div class="src">${esc(q.src)}</div><label class="done"><input type="checkbox" data-id="${q.id}"${done[q.id]?' checked':''}> Practised</label></article>`;
+}
+function render(){
+  const s=$('q').value.trim().toLowerCase(),only=$('onlyRep').checked,hide=$('hideDone').checked,sort=$('sort').value,grp=$('group').value;
+  let Q=D.q.filter(q=>(sec==='all'||q.s===sec)&&(chap==='all'||String(q.c??-1)===chap)&&(!only||q.r>1)&&(!hide||!done[q.id])&&(!s||q.t.toLowerCase().includes(s)||(q.topic||'').toLowerCase().includes(s)));
+  const cmp=sort==='new'?(a,b)=>Math.max(...b.y)-Math.max(...a.y)||b.r-a.r:sort==='old'?(a,b)=>Math.min(...a.y)-Math.min(...b.y)||b.r-a.r:(a,b)=>b.r-a.r||Math.max(...b.y)-Math.max(...a.y);
+  const k1=grp==='sec'?q=>q.s:q=>q.c??-1, k2=grp==='sec'?q=>q.c??-1:q=>q.s;
+  const o1=grp==='sec'?'ABCDE'.split(''):D.chapters.map((n,i)=>i).concat([-1]);
+  const o2=grp==='sec'?D.chapters.map((n,i)=>i).concat([-1]):'ABCDE'.split('');
+  const L1=v=>grp==='sec'?`Section ${v}`:CN(v===-1?null:v), S1=v=>grp==='sec'?SEC[v]:'';
+  const L2=v=>grp==='sec'?CN(v===-1?null:v):`Section ${v} · ${SEC[v]}`;
+  let html='',shown=0;
+  for(const a of o1){
+    const A=Q.filter(q=>k1(q)===a);if(!A.length)continue;
+    let inner='';
+    for(const b of o2){
+      const B=A.filter(q=>k2(q)===b).sort(cmp);if(!B.length)continue;
+      const take=B.slice(0,Math.max(0,limit-shown));if(!take.length)break;
+      const r=B.filter(q=>q.r>1).length;
+      inner+=`<section class="g2"><header><h3>${esc(L2(b))}</h3><span>${B.length} question${B.length===1?'':'s'} · ${r} repeated</span></header>${take.map(q=>card(q)).join('')}</section>`;
+      shown+=take.length;
+    }
+    if(inner)html+=`<section class="g1"><header><h2>${esc(L1(a))}</h2><span>${esc(S1(a))}${S1(a)?' · ':''}${A.length} questions</span></header>${inner}</section>`;
+    if(shown>=limit)break;
+  }
+  if(Q.length>shown)html+=`<button class="more" id="more">Show more (${Q.length-shown} left)</button>`;
+  $('list').innerHTML=html||'<p class="empty">No questions match. Clear the search or switch filters.</p>';
+  $('count').textContent=`${Q.length} question${Q.length===1?'':'s'} · ${Object.keys(done).length} practised`;
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-sec]');if(c){sec=c.dataset.sec;limit=120;drawSecs();render();return}
+  const g=e.target.closest('.cell');if(g&&!g.disabled){sec=g.dataset.s;chap=g.dataset.c;$('chap').value=chap;limit=120;drawSecs();render();$('list').scrollIntoView({behavior:'smooth'});return}
+  if(e.target.id==='more'){limit+=150;render()}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.dataset&&e.target.dataset.id;
+  if(id){if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem('pyq-done2',JSON.stringify(done))}catch(err){}e.target.closest('.q').classList.toggle('isdone',e.target.checked);$('count').textContent=$('count').textContent.replace(/\d+ practised/,Object.keys(done).length+' practised');return}
+  if(e.target.id==='chap')chap=e.target.value;
+  limit=120;render();
+});
+$('q').addEventListener('input',()=>{limit=120;render()});
+fetch('bank2.json').then(r=>r.json()).then(j=>{D=j;setup();render()}).catch(()=>{$('list').innerHTML='<p class="empty">Could not load the question data.</p>'});
+}
+</script>
+</body>
+</html>
